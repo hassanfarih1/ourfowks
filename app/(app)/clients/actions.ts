@@ -25,7 +25,8 @@ export async function updateDeliveryDate(clientId: string, formData: FormData) {
     .eq('id', clientId);
   if (clientError) throw new Error(clientError.message);
 
-  await supabase.from('client_checkins').delete().eq('client_id', clientId);
+  const { error: deleteError } = await supabase.from('client_checkins').delete().eq('client_id', clientId);
+  if (deleteError) throw new Error(deleteError.message);
 
   const checkins = computeCheckinDates(dateLivraison);
   const { error: checkinsError } = await supabase
