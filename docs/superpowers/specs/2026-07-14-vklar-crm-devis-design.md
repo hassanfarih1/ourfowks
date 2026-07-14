@@ -130,14 +130,19 @@ Un Server Action crée l'enregistrement `clients` (avec `source_origine` copiée
 
 ### Calcul
 ```
-multiplicateur_profil = 1.4 × nb_etablissements   si profil = Chaîne multi-établissements
-                       = 1.2                        si profil = International ou Secteur réglementé
-                       = 1.0                        si profil = PME locale
+# Multiplicateur profil — utilisé pour le prix unique (toutes les valeurs s'appliquent)
+multiplicateur_profil_prix_unique = 1.4 × nb_etablissements   si profil = Chaîne multi-établissements
+                                   = 1.2                        si profil = International ou Secteur réglementé
+                                   = 1.0                        si profil = PME locale
 
-prix_unique_estime = (base_unique × multiplicateur_complexite × multiplicateur_profil)
+prix_unique_estime = (base_unique × multiplicateur_complexite × multiplicateur_profil_prix_unique)
                      + somme(addons cochés, "Délai accéléré" = 25% × base_unique)
 
-recurrent_mensuel_estime = base_recurrent × multiplicateur_profil   (jamais multiplié par la complexité)
+# Multiplicateur profil — utilisé pour le récurrent : uniquement appliqué si Chaîne, sinon ×1
+multiplicateur_profil_recurrent = 1.4 × nb_etablissements   si profil = Chaîne multi-établissements
+                                 = 1.0                        pour tous les autres profils (International, Secteur réglementé, PME locale)
+
+recurrent_mensuel_estime = base_recurrent × multiplicateur_profil_recurrent   (jamais multiplié par la complexité)
 ```
 
 Cas SEO avancé : `base_unique = 0`, donc `prix_unique_estime` = uniquement la somme des add-ons cochés (le "Délai accéléré" vaudrait alors 0 DH puisque 25% de 0 = 0 — cas limite accepté).
