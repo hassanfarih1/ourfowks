@@ -2,7 +2,112 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #00080E;
-  color: #D3E4F0;
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #00080e;
+    color: #d3e4f0;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(55rem 55rem at 12% -12%, rgba(38, 93, 131, 0.18), transparent 60%),
+      radial-gradient(45rem 45rem at 108% -8%, rgba(62, 134, 181, 0.1), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(62, 134, 181, 0.35);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #17323f transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #17323f;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22485a;
+  }
+
+  input[type='checkbox'] {
+    accent-color: #3e86b5;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-vklar-border bg-vklar-surface/80 shadow-card backdrop-blur-sm;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-vklar-muted;
+  }
+
+  .input,
+  .textarea {
+    @apply w-full rounded-lg border border-vklar-border bg-vklar-bg/50 px-3 py-2 text-sm text-vklar-text placeholder:text-vklar-faint transition focus:border-vklar-accent2 focus:outline-none focus:ring-2 focus:ring-vklar-accent2/25;
+  }
+
+  .select {
+    @apply w-full cursor-pointer appearance-none rounded-lg border border-vklar-border bg-vklar-bg/50 px-3 py-2 pr-9 text-sm text-vklar-text transition focus:border-vklar-accent2 focus:outline-none focus:ring-2 focus:ring-vklar-accent2/25;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238AA4B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 1rem;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vklar-accent2/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-vklar-accent text-white shadow-glow hover:bg-vklar-accent2;
+  }
+  .btn-secondary {
+    @apply btn border border-vklar-border bg-vklar-surface2/60 text-vklar-text hover:bg-vklar-surface2;
+  }
+  .btn-ghost {
+    @apply btn text-vklar-muted hover:bg-vklar-surface2/60 hover:text-vklar-text;
+  }
+  .btn-sm {
+    @apply gap-1.5 rounded-md px-3 py-1.5 text-xs;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-vklar-text;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-vklar-muted;
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead th {
+    @apply border-b border-vklar-border px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-vklar-muted;
+  }
+  .data-table tbody td {
+    @apply border-b border-vklar-border/50 px-4 py-3 text-vklar-text/90;
+  }
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-vklar-surface2/40;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
 }

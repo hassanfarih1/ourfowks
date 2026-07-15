@@ -8,34 +8,51 @@ export default async function DevisPage() {
   const { data: leads } = await supabase.from('leads').select('id, nom, entreprise').returns<Pick<Lead, 'id' | 'nom' | 'entreprise'>[]>();
   const { data: quotes } = await supabase.from('quotes').select('*').order('created_at', { ascending: false }).returns<Quote[]>();
 
+  const rows = quotes ?? [];
+
   return (
-    <div>
-      <h1 className="mb-4 text-xl font-semibold">Calculateur de devis</h1>
+    <div className="space-y-8">
+      <div>
+        <h1 className="page-title">Calculateur de devis</h1>
+        <p className="mt-1 text-sm text-vklar-muted">Estimation instantanée — le devis final est confirmé sous 48h.</p>
+      </div>
+
       <QuoteForm action={saveQuote} leads={leads ?? []} />
 
-      <div className="mt-10">
-        <h2 className="mb-2 font-medium text-vklar-accent">Historique des devis</h2>
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-vklar-accent/30 text-left text-vklar-text/70">
-              <th className="py-2">Date</th>
-              <th className="py-2">Service</th>
-              <th className="py-2">Prix unique</th>
-              <th className="py-2">Récurrent</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(quotes ?? []).map((q) => (
-              <tr key={q.id} className="border-b border-vklar-accent/10">
-                <td className="py-2">{new Date(q.created_at).toLocaleDateString('fr-FR')}</td>
-                <td className="py-2">{q.type_service}</td>
-                <td className="py-2">{q.prix_unique_estime} DH</td>
-                <td className="py-2">{q.recurrent_mensuel_estime} DH/mois</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <section>
+        <h2 className="eyebrow mb-3">Historique des devis</h2>
+        <div className="card overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Service</th>
+                  <th>Prix unique</th>
+                  <th>Récurrent</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((q) => (
+                  <tr key={q.id}>
+                    <td className="text-vklar-muted">{new Date(q.created_at).toLocaleDateString('fr-FR')}</td>
+                    <td className="font-medium text-vklar-text">{q.type_service}</td>
+                    <td>{q.prix_unique_estime.toLocaleString('fr-FR')} DH</td>
+                    <td className="text-vklar-accent2">{q.recurrent_mensuel_estime.toLocaleString('fr-FR')} DH/mois</td>
+                  </tr>
+                ))}
+                {rows.length === 0 && (
+                  <tr>
+                    <td colSpan={4} className="px-4 py-10 text-center text-vklar-faint">
+                      Aucun devis sauvegardé pour l&apos;instant.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

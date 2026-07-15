@@ -9,36 +9,71 @@ export default async function ClientsPage() {
     .select('*, client_checkins(*)')
     .order('created_at', { ascending: false });
 
+  const rows = (clients ?? []) as (Client & { client_checkins: ClientCheckin[] })[];
+
   return (
-    <div>
-      <h1 className="mb-4 text-xl font-semibold">Clients</h1>
-      <table className="w-full border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-vklar-accent/30 text-left text-vklar-text/70">
-            <th className="py-2">Nom</th>
-            <th className="py-2">Entreprise</th>
-            <th className="py-2">Statut</th>
-            <th className="py-2">Prochain check-in</th>
-          </tr>
-        </thead>
-        <tbody>
-          {(clients ?? []).map((client: Client & { client_checkins: ClientCheckin[] }) => {
-            const nextCheckin = client.client_checkins
-              .filter((c) => c.statut === 'À faire')
-              .sort((a, b) => a.date_prevue.localeCompare(b.date_prevue))[0];
-            return (
-              <tr key={client.id} className="border-b border-vklar-accent/10 hover:bg-vklar-accent/10">
-                <td className="py-2">
-                  <Link href={`/clients/${client.id}`} className="hover:text-vklar-accent">{client.nom}</Link>
-                </td>
-                <td className="py-2">{client.entreprise}</td>
-                <td className="py-2">{client.statut_relation}</td>
-                <td className="py-2">{nextCheckin ? `${nextCheckin.type} — ${nextCheckin.date_prevue}` : '—'}</td>
+    <div className="space-y-6">
+      <div>
+        <h1 className="page-title">Clients</h1>
+        <p className="mt-1 text-sm text-vklar-muted">
+          {rows.length} client{rows.length > 1 ? 's' : ''} actif{rows.length > 1 ? 's' : ''} ou en suivi
+        </p>
+      </div>
+
+      <div className="card overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Entreprise</th>
+                <th>Statut</th>
+                <th>Prochain check-in</th>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
+            </thead>
+            <tbody>
+              {rows.map((client) => {
+                const nextCheckin = client.client_checkins
+                  .filter((c) => c.statut === 'À faire')
+                  .sort((a, b) => a.date_prevue.localeCompare(b.date_prevue))[0];
+                const actif = client.statut_relation === 'Actif';
+                return (
+                  <tr key={client.id}>
+                    <td>
+                      <Link href={`/clients/${client.id}`} className="font-medium text-vklar-text hover:text-vklar-accent2">
+                        {client.nom}
+                      </Link>
+                    </td>
+                    <td>{client.entreprise}</td>
+                    <td>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                          actif
+                            ? 'border-emerald-400/25 bg-emerald-400/15 text-emerald-300'
+                            : 'border-vklar-border bg-vklar-surface2/60 text-vklar-muted'
+                        }`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${actif ? 'bg-emerald-400' : 'bg-vklar-faint'}`} />
+                        {client.statut_relation}
+                      </span>
+                    </td>
+                    <td className="text-vklar-muted">
+                      {nextCheckin ? `${nextCheckin.type} — ${nextCheckin.date_prevue}` : '—'}
+                    </td>
+                  </tr>
+                );
+              })}
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="px-4 py-10 text-center text-vklar-faint">
+                    Aucun client. Convertissez un lead « Gagné » pour créer un client.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

@@ -9,42 +9,58 @@ interface WonLeadFormProps {
 
 export function WonLeadForm({ action, defaultService }: WonLeadFormProps) {
   return (
-    <form action={action} className="mt-6 grid max-w-2xl gap-4 rounded border border-vklar-accent/40 p-4">
-      <h2 className="text-lg font-semibold text-vklar-accent">Convertir en client</h2>
-      <div>
-        <label className="mb-1 block text-sm text-vklar-text/80">Service(s) acheté(s)</label>
-        <div className="flex flex-wrap gap-4">
-          {SERVICES.map((service) => (
-            <label key={service} className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="services" value={service} defaultChecked={service === defaultService} />
-              {service}
-            </label>
-          ))}
+    <form action={action} className="card mt-6 max-w-3xl border-vklar-accent2/30 p-6">
+      <div className="mb-5 flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/15 text-emerald-300">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </span>
+        <h2 className="text-base font-semibold text-vklar-text">Convertir en client</h2>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <label className="label">Service(s) acheté(s)</label>
+          <div className="flex flex-wrap gap-2">
+            {SERVICES.map((service) => (
+              <label
+                key={service}
+                className="flex cursor-pointer items-center gap-2 rounded-lg border border-vklar-border bg-vklar-bg/40 px-3 py-2 text-sm text-vklar-text/90 transition hover:border-vklar-accent2/40"
+              >
+                <input type="checkbox" name="services" value={service} defaultChecked={service === defaultService} />
+                {service}
+              </label>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label className="label">Montant total facturé (DH)</label>
+          <input type="number" name="montant_total_facture" required className="input" />
+        </div>
+        <div>
+          <label className="label">Montant de l&apos;acompte (DH)</label>
+          <input type="number" name="acompte_montant" className="input" />
+        </div>
+        <div className="sm:col-span-2">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-vklar-text/90">
+            <input type="checkbox" name="acompte_paye" id="acompte_paye" />
+            Acompte payé
+          </label>
+        </div>
+        <div>
+          <label className="label">Date de livraison (optionnelle)</label>
+          <input type="date" name="date_livraison" className="input" />
+        </div>
+        <div>
+          <label className="label">Partenaire référent (optionnel)</label>
+          <input name="partenaire_referent" className="input" />
         </div>
       </div>
-      <div>
-        <label className="mb-1 block text-sm text-vklar-text/80">Montant total facturé (DH)</label>
-        <input type="number" name="montant_total_facture" required className="w-full rounded border border-vklar-accent/40 bg-transparent p-2 text-vklar-text" />
+
+      <div className="mt-6 border-t border-vklar-border pt-5">
+        <button type="submit" className="btn-primary">Créer le client</button>
       </div>
-      <div className="flex items-center gap-2">
-        <input type="checkbox" name="acompte_paye" id="acompte_paye" />
-        <label htmlFor="acompte_paye" className="text-sm text-vklar-text/80">Acompte payé</label>
-      </div>
-      <div>
-        <label className="mb-1 block text-sm text-vklar-text/80">Montant de l&apos;acompte (DH)</label>
-        <input type="number" name="acompte_montant" className="w-full rounded border border-vklar-accent/40 bg-transparent p-2 text-vklar-text" />
-      </div>
-      <div>
-        <label className="mb-1 block text-sm text-vklar-text/80">Date de livraison (optionnelle)</label>
-        <input type="date" name="date_livraison" className="w-full rounded border border-vklar-accent/40 bg-transparent p-2 text-vklar-text" />
-      </div>
-      <div>
-        <label className="mb-1 block text-sm text-vklar-text/80">Partenaire référent (optionnel)</label>
-        <input name="partenaire_referent" className="w-full rounded border border-vklar-accent/40 bg-transparent p-2 text-vklar-text" />
-      </div>
-      <button type="submit" className="mt-2 w-fit rounded bg-vklar-accent px-4 py-2 font-medium text-vklar-text hover:opacity-90">
-        Créer le client
-      </button>
     </form>
   );
 }
