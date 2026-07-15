@@ -10,7 +10,10 @@ export async function saveQuote(formData: FormData) {
   const complexite = String(formData.get('complexite')) as Complexite;
   const profil = String(formData.get('profil_client')) as Profil;
   const nbEtablissementsRaw = formData.get('nb_etablissements');
-  const nbEtablissements = profil === 'Chaîne multi-établissements' && nbEtablissementsRaw ? Number(nbEtablissementsRaw) : null;
+  const nbEtablissementsParsed = nbEtablissementsRaw ? Number(nbEtablissementsRaw) : NaN;
+  const nbEtablissements = profil === 'Chaîne multi-établissements'
+    ? (Number.isFinite(nbEtablissementsParsed) && nbEtablissementsParsed >= 1 ? nbEtablissementsParsed : 1)
+    : null;
   const addons = formData.getAll('addons').map(String) as Addon[];
   const leadId = formData.get('lead_id');
 
